@@ -1,0 +1,157 @@
+// ============================================================
+//  Components
+// ============================================================
+
+// ---- Buttons: pills with a hard offset shadow that collapses on press ----------
+.btn {
+  --bs-btn-padding-x: 1.5rem; --bs-btn-padding-y: .8rem;
+  --bs-btn-border-radius: 999px;
+  --bs-btn-border-width: 2px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 48px; font-weight: 680; font-size: 1.02rem; letter-spacing: -.005em; line-height: 1.15;
+  text-decoration: none;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .2s, color .2s, border-color .2s;
+}
+.btn-lg { --bs-btn-padding-y: 1.05rem; --bs-btn-padding-x: 2.1rem; min-height: 60px; font-size: 1.12rem; }
+.btn-sm { --bs-btn-padding-y: .45rem; --bs-btn-padding-x: 1rem; min-height: 40px; font-size: .92rem; }
+
+.btn-signal {
+  background: var(--accent-fill); border-color: var(--hard); color: var(--accent-fill-ink);
+  box-shadow: 4px 4px 0 var(--hard);
+  &:hover, &:focus-visible { background: var(--accent-fill); border-color: var(--hard); color: var(--accent-fill-ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--hard); }
+  &:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--hard); }
+  &:disabled, &[aria-busy='true'] { opacity: .7; pointer-events: none; }
+}
+.btn-line {
+  background: transparent; border-color: var(--line-strong); color: var(--ink);
+  &:hover, &:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+}
+.btn-text {
+  background: transparent; border-color: transparent; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .25em;
+  &:hover { color: var(--ink); background: var(--line); }
+}
+.btn-danger {
+  background: transparent; border-color: var(--alarm); color: var(--alarm);
+  &:hover, &:focus-visible { background: var(--alarm); color: var(--bg); border-color: var(--alarm); }
+}
+.tone-crimson .btn-signal { border-color: #{$nil-950}; box-shadow: 4px 4px 0 #{$nil-950}; &:hover, &:focus-visible { box-shadow: 6px 6px 0 #{$nil-950}; } }
+.tone-crimson .btn-line:hover { color: #{$crimson}; }
+
+// ---- Chips and status ---------------------------------------------------------
+.chips {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  li { padding: .22rem .75rem; border: 1.5px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 999px; font-size: .86rem; font-weight: 560; line-height: 1.45; }
+  .chips__more { border-style: dashed; }
+}
+.badge-state {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .2rem .75rem .2rem .6rem; border-radius: 999px;
+  background: color-mix(in srgb, currentColor 13%, transparent); font-size: .84rem; font-weight: 650; line-height: 1.5; white-space: nowrap;
+  &::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+}
+.badge-state--shipped, .badge-state--completed, .badge-state--production { &::before { background: var(--ok); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 30%, transparent); } }
+.tone-paper .badge-state--completed::before, .tone-paper .badge-state--production::before { box-shadow: none; }
+.badge-state--in_development, .badge-state--in_progress { &::before { background: var(--accent); } }
+.badge-state--prototype, .badge-state--planned { &::before { background: transparent; border: 2px solid currentColor; } }
+.badge-state--research { &::before { border-radius: 2px; transform: rotate(45deg) scale(.85); } }
+
+// ---- Panels ---------------------------------------------------------------------
+.panel { position: relative; background: var(--bg-raise); border: 1.5px solid var(--line-strong); border-radius: var(--r-l); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.panel__title { font-size: var(--step-2); margin-bottom: 1rem; }
+.panel__sub { font: 680 .95rem var(--font); letter-spacing: 0; color: var(--ink-2); margin: 1.4rem 0 .4rem; }
+
+.readouts { margin: 0;
+  > div { display: grid; grid-template-columns: 6.8rem 1fr; gap: .75rem; padding: .6rem 0; border-top: 1.5px dashed var(--line); }
+  dt { color: var(--ink-3); font-size: .92rem; font-weight: 520; }
+  dd { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 520; } }
+.status-dot { display: inline-block; width: .65rem; height: .65rem; margin-right: .55rem; border-radius: 50%; background: var(--ok); }
+@media (prefers-reduced-motion: no-preference) { .status-dot { animation: ping 2.4s ease-out infinite; } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+
+.roles { display: grid;
+  li { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .65rem 0; border-top: 1.5px dashed var(--line); }
+  .roles__org { grid-column: 1; font-weight: 680; }
+  .roles__role { grid-column: 1; color: var(--ink-2); font-size: .9rem; line-height: 1.4; }
+  .roles__time { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--accent); font-weight: 680; font-size: .92rem; } }
+
+// ---- Project signature (generated waveform) -----------------------------------------
+.sig { display: block; width: 100%; height: auto; overflow: visible;
+  .sig__base { stroke: currentColor; opacity: .25; stroke-width: 1.2; stroke-dasharray: 2 5; }
+  .sig__ghost { fill: none; stroke: currentColor; opacity: .28; stroke-width: 1.6; stroke-linejoin: round; }
+  .sig__line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .module:hover .sig__line, .work__item:hover .sig__line, .module:focus-within .sig__line, .work__item:focus-within .sig__line { animation: trace 1.1s var(--ease); }
+}
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+// ---- Forms --------------------------------------------------------------------------
+.form-label { font-weight: 680; font-size: 1rem; margin-bottom: .45rem; color: var(--ink); }
+.form-control, .form-select {
+  background-color: var(--bg-raise); color: var(--ink);
+  border: 2px solid var(--line-strong); border-radius: 16px;
+  padding: .85rem 1.05rem; font-size: 1.06rem; font-weight: 500; min-height: 52px;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  &::placeholder { color: var(--ink-3); opacity: 1; }
+  &:focus { background-color: var(--bg-raise); color: var(--ink); border-color: var(--aux); box-shadow: 0 0 0 4px var(--aux-soft); outline: none; }
+  &.is-invalid { border-color: var(--alarm); background-image: none; padding-right: 1.05rem; &:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--alarm) 24%, transparent); } }
+  &.is-valid { border-color: var(--ok); background-image: none; padding-right: 1.05rem; }
+}
+.form-select { padding-right: 2.6rem; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%239aa6da' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+textarea.form-control { resize: vertical; min-height: 10rem; border-radius: 20px; line-height: 1.55; }
+
+.field { margin-bottom: 1.5rem; }
+.field__hint { color: var(--ink-3); font-size: .9rem; margin-top: .4rem; }
+.field__error { color: var(--alarm); font-size: .95rem; font-weight: 650; margin-top: .4rem; &:empty { display: none; } }
+.field-icon { position: relative; display: block;
+  .icon { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  .form-control { padding-left: 3rem; } }
+
+.notice {
+  padding: 1.15rem 1.35rem; border: 2px solid var(--line-strong); border-radius: var(--r-m); background: var(--bg-raise); margin-bottom: 1.75rem;
+  p + p, ul { margin-top: .4rem; } ul { padding-left: 1.15rem; list-style: disc; } a { color: inherit; font-weight: 600; } &:focus { outline: none; box-shadow: 0 0 0 4px var(--aux-soft); } }
+.notice__title { font-weight: 720; font-size: 1.08rem; }
+.notice--success { border-color: var(--ok); .btn { margin-top: 1rem; } }
+.notice--error { border-color: var(--alarm); .notice__title { color: var(--alarm); } }
+
+// Stamp that lands when a message has been sent.
+.stamp { display: inline-grid; place-items: center; width: 4.6rem; height: 4.6rem; margin-bottom: 1rem; border-radius: 50%; color: var(--ok); border: 3px double currentColor; transform: rotate(-12deg);
+  svg { width: 2.1rem; height: 2.1rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .notice--success:not([hidden]) .stamp { animation: stamp .7s var(--ease-spring) both; }
+  .notice--success:not([hidden]) .stamp path { stroke-dasharray: 30; animation: draw .5s .35s ease-out both; }
+}
+@keyframes stamp { from { opacity: 0; transform: rotate(8deg) scale(2.4); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
+@keyframes draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+
+// ---- Modal: a sheet that rises from the bottom --------------------------------------------
+.modal-dialog { margin-bottom: 0; }
+.modal.fade .modal-dialog { transform: translateY(60px); }
+.modal.show .modal-dialog { transform: none; }
+.modal-content {
+  --card-bg: #{$nil-800}; --card-ink: #{$bone};
+  background: var(--card-bg); color: var(--card-ink);
+  border: 2px solid var(--hard, #{$bone}); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: 0 -20px 80px rgba(5, 11, 51, .5);
+  a { color: inherit; }
+  &[data-category='web'] { --card-bg: #{$nil-700}; --card-ink: #{$bone}; }
+  &[data-category='systems'] { --card-bg: #{$crimson}; --card-ink: #fff; }
+  &[data-category='iot'] { --card-bg: #{$bone}; --card-ink: #{$nil-900}; }
+  &[data-category='ai'] { --card-bg: #{$sky}; --card-ink: #{$nil-950}; }
+  &[data-category='research'] { --card-bg: #{$nil-950}; --card-ink: #{$bone}; }
+  .btn-signal { background: var(--card-ink); color: var(--card-bg); border-color: var(--card-ink); box-shadow: 4px 4px 0 color-mix(in srgb, var(--card-ink) 35%, transparent); }
+  .btn-line { color: var(--card-ink); border-color: color-mix(in srgb, var(--card-ink) 55%, transparent); &:hover { background: var(--card-ink); color: var(--card-bg); } }
+  .tool-btn { color: var(--card-ink); border-color: color-mix(in srgb, var(--card-ink) 55%, transparent); &:hover { background: var(--card-ink); color: var(--card-bg); } }
+}
+@media (min-width: 768px) {
+  .modal-dialog { margin-bottom: 1.75rem; }
+  .modal-content { border-radius: var(--r-l); box-shadow: 14px 14px 0 rgba(5, 11, 51, .55); }
+}
+.modal-header { border: 0; padding: 1.5rem 1.75rem .25rem; align-items: flex-start; gap: 1rem; }
+.modal-title { font-size: var(--step-3); line-height: .98; font-weight: 760; }
+.modal-body { padding: 1rem 1.75rem 2rem; }
+.modal-backdrop { --bs-backdrop-bg: #{$nil-950}; }
+
+// ---- Hover sheen that follows the pointer (set by motion.js) ---------------------------------
+.sheen { position: relative; overflow: hidden;
+  &::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(circle 220px at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, .22), transparent); mix-blend-mode: soft-light; }
+  &:hover::after { opacity: 1; } }

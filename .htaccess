@@ -1,0 +1,30 @@
+# Apache (XAMPP) settings. All optional: the site also runs on PHP's built-in server.
+Options -Indexes
+DirectoryIndex index.php
+
+# Friendly 404 page. No hard-coded folder: the path is relative to the site.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !\.(css|js|svg|png|jpg|jpeg|webp|woff2|pdf|ico|map)$ [NC]
+  RewriteRule ^ 404.php [L]
+</IfModule>
+
+# Never serve source, SQL or tooling directly.
+RedirectMatch 404 ^/?(.*/)?(includes|database|tools|tests|src|docs|node_modules)(/|$)
+<FilesMatch "(^\.|\.(sql|md|json|lock|scss|log|sample\.php)$|^config\.local\.php$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

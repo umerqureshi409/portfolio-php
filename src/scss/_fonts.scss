@@ -1,0 +1,19 @@
+// Self-hosted. One variable family (weight 200 to 800, width 75 to 100) carries the whole site, so the
+// headline letters can change weight and width under the pointer. font-display: swap keeps text visible.
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('../fonts/bricolage-grotesque-latin-wdth.woff2') format('woff2');
+}
+// One Arabic accent (a geometric Kufi that rhymes with the lattice). Loaded only when Arabic text is on the page.
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/reem-kufi-arabic-700.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}

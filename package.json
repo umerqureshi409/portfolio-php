@@ -1,0 +1,19 @@
+{
+  "name": "umer-qureshi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Source build for the portfolio's CSS and JavaScript. The PHP site runs without Node; Node is only needed to rebuild assets.",
+  "scripts": {
+    "build:css": "sass --no-source-map --style=compressed --silence-deprecation=import,global-builtin,color-functions,mixed-decls,if-function src/scss/main.scss assets/css/main.css",
+    "build:js": "esbuild src/js/site.js src/js/hero.js src/js/admin.js --bundle --minify --target=es2019 --outdir=assets/js --legal-comments=none",
+    "build": "npm run build:css && npm run build:js",
+    "watch:css": "sass --watch --style=expanded src/scss/main.scss assets/css/main.css"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/reem-kufi": "^5.3.0",
+    "bootstrap": "5.3.3",
+    "esbuild": "^0.21.0",
+    "sass": "^1.77.0"
+  }
+}

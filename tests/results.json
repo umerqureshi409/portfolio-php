@@ -1,0 +1,457 @@
+[
+  {
+    "id": "A1-home",
+    "area": "Navigation",
+    "name": "Home page loads with one h1, a main landmark and aria-current on its link",
+    "ok": true,
+    "note": "status 200, h1 x1, current=['Home']"
+  },
+  {
+    "id": "A1-skills",
+    "area": "Navigation",
+    "name": "Skills and education page loads with one h1, a main landmark and aria-current on its link",
+    "ok": true,
+    "note": "status 200, h1 x1, current=['Skills and education']"
+  },
+  {
+    "id": "A1-projects",
+    "area": "Navigation",
+    "name": "Projects page loads with one h1, a main landmark and aria-current on its link",
+    "ok": true,
+    "note": "status 200, h1 x1, current=['Projects']"
+  },
+  {
+    "id": "A1-contact",
+    "area": "Navigation",
+    "name": "Contact page loads with one h1, a main landmark and aria-current on its link",
+    "ok": true,
+    "note": "status 200, h1 x1, current=['Contact']"
+  },
+  {
+    "id": "A2",
+    "area": "Navigation",
+    "name": "Every page has a distinct <title>",
+    "ok": true,
+    "note": "4 unique titles"
+  },
+  {
+    "id": "A3",
+    "area": "Navigation",
+    "name": "Consistent navigation reaches all four pages from any page",
+    "ok": true,
+    "note": "['/skills.php', '/projects.php', '/contact.php', '/']"
+  },
+  {
+    "id": "A4",
+    "area": "Accessibility",
+    "name": "First Tab stop is the skip-to-content link",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "F13",
+    "area": "Security",
+    "name": "Injection strings in the public search/filter URL are harmless (200, no SQL error, no script)",
+    "ok": true,
+    "note": "status 200"
+  },
+  {
+    "id": "B1",
+    "area": "Responsive",
+    "name": "No horizontal scrolling at 320, 390, 768, 1024 and 1440 px on any page",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "B2",
+    "area": "Responsive",
+    "name": "Mobile navigation collapses and opens with the toggler (aria-expanded updates)",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "C1",
+    "area": "Dynamic content",
+    "name": "Project cards on the page equal the visible rows in the database",
+    "ok": true,
+    "note": "16 cards, 16 rows"
+  },
+  {
+    "id": "D1",
+    "area": "JavaScript",
+    "name": "Live project search filters cards, updates the count and the shareable URL",
+    "ok": true,
+    "note": "3 shown, DB expects 3, URL /projects.php?q=esp32"
+  },
+  {
+    "id": "D2",
+    "area": "JavaScript",
+    "name": "Category filter shows only that area",
+    "ok": true,
+    "note": "2 vs 2"
+  },
+  {
+    "id": "D3",
+    "area": "JavaScript",
+    "name": "Empty state appears for no matches and Clear filters restores every project",
+    "ok": true,
+    "note": "16 after reset"
+  },
+  {
+    "id": "D4",
+    "area": "JavaScript",
+    "name": "Project dialog opens with details and links, closes on Escape and returns focus",
+    "ok": true,
+    "note": "title=MediTrack, focus=meditrack"
+  },
+  {
+    "id": "D5",
+    "area": "JavaScript",
+    "name": "Deep link /projects.php#kernelviz-os opens that project dialog on page load",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "D6",
+    "area": "JavaScript",
+    "name": "Theme toggle switches dark/light and the choice persists across reloads",
+    "ok": true,
+    "note": "dark -> light -> light"
+  },
+  {
+    "id": "D7",
+    "area": "JavaScript",
+    "name": "Command palette (Ctrl+K) finds a project and opens it",
+    "ok": true,
+    "note": "/projects.php#meditrack"
+  },
+  {
+    "id": "D8",
+    "area": "JavaScript",
+    "name": "Date-based experience durations match an independent calculation",
+    "ok": true,
+    "note": "page ['1 yr 10 mo', '10 mo', '11 mo', '2 yr 3 mo'] vs expected ['1 yr 10 mo', '10 mo', '11 mo', '2 yr 3 mo']"
+  },
+  {
+    "id": "D9",
+    "area": "JavaScript",
+    "name": "Headline counters finish on the values stored in the database",
+    "ok": true,
+    "note": "['3.70', '2', '25', '<2 s']"
+  },
+  {
+    "id": "E1",
+    "area": "Contact form",
+    "name": "Empty submit shows an error summary and marks all four fields invalid (client-side)",
+    "ok": true,
+    "note": "4 errors, 4 aria-invalid, focus on summary=True"
+  },
+  {
+    "id": "E2",
+    "area": "Contact form",
+    "name": "Invalid email and too-short message are rejected with specific messages",
+    "ok": true,
+    "note": "['Enter a valid email address, like name@example.com.', 'Message must be at least 10 characters.']"
+  },
+  {
+    "id": "E3",
+    "area": "Contact form",
+    "name": "Valid submission shows the success state and saves one row in the database",
+    "ok": true,
+    "note": "1 row"
+  },
+  {
+    "id": "E4",
+    "area": "Contact form",
+    "name": "PHP rejects invalid data when JavaScript is bypassed (422 with per-field errors)",
+    "ok": true,
+    "note": "422 ['name', 'email', 'subject', 'message']"
+  },
+  {
+    "id": "E5",
+    "area": "Contact form",
+    "name": "POST without a CSRF token is refused (419)",
+    "ok": true,
+    "note": "419"
+  },
+  {
+    "id": "E6",
+    "area": "Contact form",
+    "name": "Honeypot field filled: nothing is saved but the bot sees success",
+    "ok": true,
+    "note": "rows 1->1"
+  },
+  {
+    "id": "E7",
+    "area": "Contact form",
+    "name": "Form submitted faster than a human can type is refused (429)",
+    "ok": true,
+    "note": "429"
+  },
+  {
+    "id": "E8",
+    "area": "Contact form",
+    "name": "More than 5 messages per hour from one IP are refused (429)",
+    "ok": true,
+    "note": "429"
+  },
+  {
+    "id": "F14",
+    "area": "Security",
+    "name": "SQL-injection text in the contact form is stored as plain data; tables survive (prepared statements)",
+    "ok": true,
+    "note": "status 200, stored=1, messages table exists=1"
+  },
+  {
+    "id": "F1",
+    "area": "Security",
+    "name": "Every admin page redirects anonymous visitors to the login page",
+    "ok": true,
+    "note": "8 URLs checked"
+  },
+  {
+    "id": "F2",
+    "area": "Security",
+    "name": "Unauthenticated POST to delete a project or skill does nothing",
+    "ok": true,
+    "note": "projects 16->16"
+  },
+  {
+    "id": "F3",
+    "area": "Security",
+    "name": "Wrong password and unknown user give the same message (no account enumeration)",
+    "ok": true,
+    "note": "Incorrect username or password."
+  },
+  {
+    "id": "F4",
+    "area": "Security",
+    "name": "SQL injection in the login form (' OR '1'='1) does not sign in",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "F5",
+    "area": "Security",
+    "name": "After 5 failed attempts the IP is locked out: button disabled, and even the correct password is refused (429)",
+    "ok": true,
+    "note": "Incorrect username or password. / button disabled=True / correct-password POST -> 429"
+  },
+  {
+    "id": "F6",
+    "area": "Security",
+    "name": "Correct credentials sign in; session cookie is HttpOnly and SameSite=Lax",
+    "ok": true,
+    "note": "landed=True, cookie=(True, 'Lax')"
+  },
+  {
+    "id": "F7",
+    "area": "Security",
+    "name": "Signed-in POST without a CSRF token is refused (419) and deletes nothing",
+    "ok": true,
+    "note": "419"
+  },
+  {
+    "id": "F8",
+    "area": "Security",
+    "name": "Security headers (CSP, nosniff, frame-deny, referrer policy) on public and admin pages; admin is noindex",
+    "ok": true,
+    "note": "missing=[]"
+  },
+  {
+    "id": "F9",
+    "area": "Admin CRUD",
+    "name": "Project form rejects bad slug, empty tagline, javascript: URL and out-of-range order; nothing saved",
+    "ok": true,
+    "note": "6 errors: Address slug may only use lowercase letters, numbers and single hyphens. | Tagline is required. | Summary is required. | Details is required. | Live site URL must be a full web address starting with http:// or https://. | Sort order must be between 0 and 9999."
+  },
+  {
+    "id": "F10",
+    "area": "Admin CRUD",
+    "name": "Duplicate project slug is rejected by server-side validation",
+    "ok": true,
+    "note": "Nothing was saved. Fix these fields and try again.  Another project already uses this address slug."
+  },
+  {
+    "id": "C2",
+    "area": "Admin CRUD",
+    "name": "Create: valid project is inserted with de-duplicated technologies and an audit entry",
+    "ok": true,
+    "note": "techs=Bootstrap,MySQL,PHP"
+  },
+  {
+    "id": "C3",
+    "area": "Dynamic content",
+    "name": "New record appears on the public Projects page without editing any HTML",
+    "ok": true,
+    "note": "17 cards (was 16)"
+  },
+  {
+    "id": "F11",
+    "area": "Security",
+    "name": "HTML/JS in a project title is escaped on output: shown as text, never executed",
+    "ok": true,
+    "note": "rendered as: '<img src=x onerror=window.__xss=1> Test Project'"
+  },
+  {
+    "id": "C4",
+    "area": "Dynamic content",
+    "name": "A project marked \"feature\" appears in the home page Selected work list",
+    "ok": true,
+    "note": "5 items"
+  },
+  {
+    "id": "C5",
+    "area": "Admin CRUD",
+    "name": "Update: editing a project changes the public page immediately",
+    "ok": true,
+    "note": "Edited Test Project"
+  },
+  {
+    "id": "C6",
+    "area": "Admin CRUD",
+    "name": "Delete (with confirmation dialog): row, technology links and public card are all gone",
+    "ok": true,
+    "note": "cards 16"
+  },
+  {
+    "id": "C7",
+    "area": "Admin CRUD",
+    "name": "Skills: level 11 is rejected; level 7 saves and shows on the Skills page",
+    "ok": true,
+    "note": "Nothing was saved. Fix these fields and try again.  Level (1 to 10) must be between 1 and "
+  },
+  {
+    "id": "C8",
+    "area": "Admin CRUD",
+    "name": "Skills: delete removes it from the database",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "C9",
+    "area": "Admin CRUD",
+    "name": "Deleting a project area that still has projects is blocked by the foreign key with a clear message",
+    "ok": true,
+    "note": "This project area is still in use. Move or remove what depends on it first."
+  },
+  {
+    "id": "C10",
+    "area": "Admin CRUD",
+    "name": "Site text: invalid email rejected; edited availability line appears on the home page",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "F12",
+    "area": "Security",
+    "name": "Stored injection text is escaped in the admin inbox (no script execution, no live tags)",
+    "ok": true,
+    "note": "rendered as text"
+  },
+  {
+    "id": "C11",
+    "area": "Admin CRUD",
+    "name": "Inbox shows contact-form messages, unread badge, and marks a message read when opened",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "F15",
+    "area": "Admin CRUD",
+    "name": "Password change rejects wrong current password, short new password and mismatch",
+    "ok": true,
+    "note": "['Your current password is not correct.', 'Use at least 10 characters.', 'The two new passwords do not match.']"
+  },
+  {
+    "id": "F16",
+    "area": "Security",
+    "name": "Logout needs a POST with CSRF token (GET does nothing); afterwards admin pages are gated again",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "F17",
+    "area": "Security",
+    "name": "Session ID changes after login (session fixation defence)",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "G-home-dark",
+    "area": "Accessibility",
+    "name": "axe-core scan, Home page, dark theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-skills-dark",
+    "area": "Accessibility",
+    "name": "axe-core scan, Skills and education page, dark theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-projects-dark",
+    "area": "Accessibility",
+    "name": "axe-core scan, Projects page, dark theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-contact-dark",
+    "area": "Accessibility",
+    "name": "axe-core scan, Contact page, dark theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-login-dark",
+    "area": "Accessibility",
+    "name": "axe-core scan, Login page, dark theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-home-light",
+    "area": "Accessibility",
+    "name": "axe-core scan, Home page, light theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-skills-light",
+    "area": "Accessibility",
+    "name": "axe-core scan, Skills and education page, light theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-projects-light",
+    "area": "Accessibility",
+    "name": "axe-core scan, Projects page, light theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-contact-light",
+    "area": "Accessibility",
+    "name": "axe-core scan, Contact page, light theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "G-login-light",
+    "area": "Accessibility",
+    "name": "axe-core scan, Login page, light theme: no serious or critical WCAG 2.1 AA violations",
+    "ok": true,
+    "note": "violations: none"
+  },
+  {
+    "id": "H1",
+    "area": "Robustness",
+    "name": "No uncaught JavaScript errors or console errors during the whole run",
+    "ok": true,
+    "note": ""
+  }
+]

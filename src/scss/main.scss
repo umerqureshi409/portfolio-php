@@ -1,0 +1,77 @@
+// ============================================================
+//  main.scss  -  one stylesheet for the public site and admin.
+//  A trimmed Bootstrap 5.3 build (only the parts the site uses)
+//  with the "Woven" theme (ajrak indigo, madder red, lattice) on top.
+// ============================================================
+
+// ---- 1. Bootstrap configuration (Sass variables) -----------------------
+@import "../../node_modules/bootstrap/scss/functions";
+
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-negative-margins: false;
+$enable-cssgrid: false;
+$enable-smooth-scroll: false;      // handled in our own CSS so reduced-motion can switch it off
+$enable-dark-mode: false;          // we ship our own two themes
+$enable-important-utilities: true;
+
+$font-family-sans-serif: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-family-monospace: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.6;
+$body-bg: #091046;
+$body-color: #f5f1e8;
+
+$border-radius: 14px;
+$border-radius-sm: 10px;
+$border-radius-lg: 28px;
+
+$container-padding-x: 1.25rem;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1280px);
+$grid-gutter-width: 1.5rem;
+
+$navbar-toggler-focus-width: 0;
+$navbar-padding-y: 0;
+$modal-backdrop-opacity: .72;
+$modal-transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+$btn-focus-width: 0;
+$input-btn-focus-width: 0;
+$form-feedback-icon-valid: none;
+$form-feedback-icon-invalid: none;
+
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/variables-dark";
+@import "../../node_modules/bootstrap/scss/maps";
+@import "../../node_modules/bootstrap/scss/mixins";
+@import "../../node_modules/bootstrap/scss/utilities";
+
+// Keep only the utility classes the templates actually use.
+$utilities: map-get-multiple($utilities, (
+  "display", "flex-direction", "flex-wrap", "justify-content", "align-items", "gap",
+  "margin", "margin-x", "margin-y", "margin-top", "margin-bottom", "padding", "padding-y", "padding-x",
+  "text-align"
+));
+
+@import "../../node_modules/bootstrap/scss/root";
+@import "../../node_modules/bootstrap/scss/reboot";
+@import "../../node_modules/bootstrap/scss/type";
+@import "../../node_modules/bootstrap/scss/containers";
+@import "../../node_modules/bootstrap/scss/grid";
+@import "../../node_modules/bootstrap/scss/tables";
+@import "../../node_modules/bootstrap/scss/forms";
+@import "../../node_modules/bootstrap/scss/buttons";
+@import "../../node_modules/bootstrap/scss/transitions";
+@import "../../node_modules/bootstrap/scss/nav";
+@import "../../node_modules/bootstrap/scss/navbar";
+@import "../../node_modules/bootstrap/scss/modal";
+@import "../../node_modules/bootstrap/scss/helpers/visually-hidden";
+@import "../../node_modules/bootstrap/scss/utilities/api";
+
+// ---- 2. The site's own layers -----------------------------------------
+@import "fonts";
+@import "tokens";
+@import "base";
+@import "layout";
+@import "components";
+@import "pages";
+@import "admin";

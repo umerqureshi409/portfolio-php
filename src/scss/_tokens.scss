@@ -1,0 +1,119 @@
+// ============================================================
+//  Design tokens: "Woven"
+//  Palette taken from Sindhi ajrak: nil (indigo) ground, madder red, white.
+//  Three "tones" are sets of the same variables. The page follows the theme (dark = nil, light = paper);
+//  bands can force a tone (.tone-nil, .tone-paper, .tone-crimson) or flip it (.tone-flip).
+//  Every text and background pair below meets WCAG AA (4.5:1 for small text).
+// ============================================================
+$nil-950: #050b33;
+$nil-900: #091046;
+$nil-800: #0f1a63;
+$nil-700: #18268f;
+$nil-500: #3a52e0;
+$madder: #ff4d68;      // red on nil
+$crimson: #c8102e;     // red as a ground, and red text on paper
+$bone: #f5f1e8;
+$chalk: #eef1fa;
+$sky: #a9bfff;
+
+@mixin tone-nil {
+  color-scheme: dark;
+  --bg: #{$nil-900};
+  --bg-raise: #{$nil-800};
+  --bg-sunk: #{$nil-950};
+  --line: rgba(245, 241, 232, .16);
+  --line-strong: rgba(245, 241, 232, .38);
+  --ink: #{$bone};
+  --ink-2: #cfd5f2;
+  --ink-3: #9aa6da;
+  --accent: #{$madder};          // accent for text, icons and graphics
+  --accent-soft: rgba(255, 77, 104, .16);
+  --accent-fill: #{$madder};     // fill of primary buttons
+  --accent-fill-ink: #{$nil-950};
+  --aux: #{$sky};                // links, focus rings
+  --aux-soft: rgba(169, 191, 255, .18);
+  --alarm: #ff94a3;
+  --ok: #86f5b8;
+  --lattice: rgba(245, 241, 232, .1);
+  --hard: #{$bone};              // colour of the hard offset shadows
+}
+@mixin tone-paper {
+  color-scheme: light;
+  --bg: #{$chalk};
+  --bg-raise: #ffffff;
+  --bg-sunk: #e1e6f6;
+  --line: rgba(9, 16, 70, .14);
+  --line-strong: rgba(9, 16, 70, .42);
+  --ink: #{$nil-900};
+  --ink-2: #34408a;
+  --ink-3: #4a5599;
+  --accent: #c10f2c;
+  --accent-soft: rgba(200, 16, 46, .1);
+  --accent-fill: #{$madder};
+  --accent-fill-ink: #{$nil-950};
+  --aux: #1b2fc0;
+  --aux-soft: rgba(27, 47, 192, .14);
+  --alarm: #b0102f;
+  --ok: #0b6b3a;
+  --lattice: rgba(9, 16, 70, .09);
+  --hard: #{$nil-900};
+}
+@mixin tone-crimson {
+  color-scheme: dark;
+  --bg: #{$crimson};
+  --bg-raise: #a30d26;
+  --bg-sunk: #7d081c;
+  --line: rgba(255, 255, 255, .3);
+  --line-strong: rgba(255, 255, 255, .65);
+  --ink: #ffffff;
+  --ink-2: #fff0f2;
+  --ink-3: #fff0f2;
+  --accent: #ffffff;
+  --accent-soft: rgba(255, 255, 255, .16);
+  --accent-fill: #ffffff;
+  --accent-fill-ink: #{$crimson};
+  --aux: #ffffff;
+  --aux-soft: rgba(255, 255, 255, .22);
+  --alarm: #ffffff;
+  --ok: #ffffff;
+  --lattice: rgba(255, 255, 255, .16);
+  --hard: #{$nil-950};
+}
+
+:root,
+:root[data-theme='dark'] { @include tone-nil; }
+:root[data-theme='light'] { @include tone-paper; }
+
+.tone-nil { @include tone-nil; }
+.tone-paper { @include tone-paper; }
+.tone-crimson { @include tone-crimson; }
+:root[data-theme='dark'] .tone-flip { @include tone-paper; }
+:root[data-theme='light'] .tone-flip { @include tone-nil; }
+
+.tone-nil, .tone-paper, .tone-crimson, .tone-flip {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+// Fixed (tone independent) tokens
+:root {
+  --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-kufi: 'Reem Kufi', 'Noto Kufi Arabic', 'Segoe UI', sans-serif;
+
+  --step--1: clamp(.84rem, .82rem + .1vw, .92rem);
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.2rem, 1.1rem + .45vw, 1.5rem);
+  --step-2: clamp(1.55rem, 1.25rem + 1.2vw, 2.3rem);
+  --step-3: clamp(2.3rem, 1.3rem + 3.8vw, 4.6rem);
+  --step-4: clamp(3rem, 1.4rem + 6.4vw, 7rem);
+  --step-5: clamp(3.8rem, .8rem + 12.5vw, 11.5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space-section: clamp(4.5rem, 9vw, 9rem);
+  --header-h: 64px;
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
